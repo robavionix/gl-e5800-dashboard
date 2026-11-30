@@ -1,0 +1,6 @@
+# opkg packages glscreen needs, from GL's feed. Pillow goes in last with --nodeps: its package
+# asks for the whole of python3, and for libfreetype, which GL's own screen package already
+# provides as a file (gl-sdk4-screen-large owns /usr/lib/libfreetype.so.6).
+# python3-codecs: unicodedata, which looking up any address ("idna") needs.
+python3-light python3-codecs python3-email python3-urllib python3-openssl python3-logging python3-lzma python3-ubus libjpeg-turbo libtiff6 libwebp zlib
+--nodeps python3-pillow

@@ -6,3 +6,6 @@ fx_cache.json
 fx_hist_*.json
 weather_*.json
 packages/*.ipk
+__pycache__/
+*.pyc
+build/
