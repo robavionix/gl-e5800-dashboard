@@ -107,7 +107,8 @@ class Extension(Page):
             p.note({"stopped": "Starting again…", "crashed": "It kept quitting. Turn it off and on in GL-Link.",
                     "off": "It's turned off. Turn it on in GL-Link."}.get(ext.get("state"), ""), t.ORANGE)
             return
-        ents = ext.get("entities") or []
+        # Its everyday controls only: sectioned ones (its settings) are for the apps.
+        ents = [e for e in ext.get("entities") or [] if not e.get("section")]
         controls = [e for e in ents if e.get("kind") in ("switch", "choice", "text")]
         readings = [e for e in ents if e.get("kind") == "reading"]
         buttons = [e for e in ents if e.get("kind") == "button"]
